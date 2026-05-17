@@ -1,0 +1,380 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "helvetica neue";
+}
+
+html, body {
+    width: 100%;
+    min-height: 100%;
+}
+
+main {
+    min-height: 100vh;
+    width: 100%;
+    background: radial-gradient(#f8f9f1, #c3c8faa9);
+    padding: 10px 40px 40px 40px;
+}
+
+/* ── NAV ── */
+nav {
+    height: 100px;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+nav img {
+    height: 100px;
+    position: absolute;
+    left: 50%;
+    transform: translate(-50%);
+}
+
+div .left {
+    height: 40px;
+    width: 40px;
+    border-radius: 7px;
+    background-color: rgb(243, 242, 247);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 20px;
+}
+
+.ri-menu-line {
+    font-size: 20px;
+}
+
+#right {
+    position: absolute;
+    right: 20px;
+    height: 40px;
+    width: 40px;
+    border-radius: 7px;
+    background-color: rgb(243, 242, 247);
+    top: 45%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ── SEARCH BAR ROW ── */
+.low-nav {
+    width: 100%;
+    height: 70px;
+    display: flex;               /* normal flow, NOT absolute */
+    align-items: center;
+    padding-left: 20px;
+    margin-top: 10px;
+    position: relative;          /* keep so filter/ficon can abs-position inside */
+}
+
+.search {
+    width: 400px;
+    height: 45px;
+    border-radius: 35px;
+    background-color: rgb(243, 242, 247);
+    display: flex;
+    align-items: center;
+}
+
+.ri-search-line {
+    padding-left: 15px;
+    font-size: 20px;
+}
+
+.search input {
+    border: none;
+    outline: none;
+    background: transparent;
+    width: 100%;
+    padding-left: 5px;
+}
+
+.filter {
+    height: 45px;
+    width: 180px;
+    background-color: rgb(243, 242, 247);
+    position: absolute;
+    right: 112px;
+    border-radius: 35px;
+    display: flex;
+    align-items: center;
+}
+
+.ri-arrow-down-s-line {
+    position: absolute;
+    right: 5%;
+    top: 30%;
+}
+
+.filter p {
+    padding-left: 15px;
+}
+
+.ficon {
+    width: 40px;
+    height: 40px;
+    background-color: rgb(243, 242, 247);
+    position: absolute;
+    right: 55px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* ── CARDS ── */
+.cards {
+    width: 100%;
+    height: 500px;               /* fixed px — not % of viewport */
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    margin-top: 30px;            /* spacing below search bar */
+    position: relative;          /* NOT absolute — stays in normal flow */
+}
+
+.cards .card1,
+.cards .card2,
+.cards .card3,
+.cards .card4 {
+    position: relative;
+    width: 270px;
+    height: 100%;
+    border-radius: 20px;
+    box-shadow: 0 2px 7px black;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;            /* keeps pokemon image inside card */
+}
+
+/* card accent borders */
+.cards .card1 { border-bottom: 5px solid rgb(103, 181, 94); }
+.cards .card2 { border-bottom: 5px solid rgb(109, 115, 120); }
+.cards .card3 { border-bottom: 5px solid rgb(236, 193, 193); }
+.cards .card4 { border-bottom: 5px solid rgb(196, 209, 237); }
+
+/* card hover lift */
+.cards .card1:hover,
+.cards .card2:hover,
+.cards .card3:hover,
+.cards .card4:hover {
+    transform: translateY(-15px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+}
+
+/* card backgrounds */
+.cards .card1 { background: radial-gradient(circle at center, rgb(189, 217, 197) 150px, rgb(225, 237, 229)); }
+.cards .card2 { background: radial-gradient(rgb(186, 196, 204), rgb(228, 231, 235)); }
+.cards .card3 { background: radial-gradient(rgb(252, 235, 235), rgb(255, 246, 245)); }
+.cards .card4 { background: radial-gradient(rgb(230, 237, 252), rgb(240, 243, 252)); }
+
+/* pokemon images */
+.card1 img,
+.card2 img,
+.card3 img,
+.card4 img {
+    position: absolute;
+    height: 65%;
+    width: 100%;
+    top: 10px;
+    object-fit: contain;         /* keeps pokemon proportional */
+    z-index: 1;
+}
+
+/* ── CARD CONTENT (name + type tag) ── */
+.content {
+    width: 100%;
+    height: 30%;
+    position: absolute;
+    bottom: 5px;
+    border-radius: 20px;
+    z-index: 2;
+}
+
+.content h1 {
+    margin-left: 35px;
+    font-size: 22px;
+    margin-top: 10px;
+}
+
+.content .tab,
+.content .tab1,
+.content .tab2,
+.content .tab3 {
+    height: 33px;
+    border-radius: 15px;
+    margin-left: 35px;
+    margin-top: 8px;
+    background-color: rgb(255, 255, 255);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 0 12px;
+    width: fit-content;          /* auto-size to text — no more manual widths */
+}
+
+.content .tab h3  { color: rgb(140, 181, 94); }
+.ri-leaf-fill     { color: rgb(140, 181, 94); }
+.ri-drop-fill     { color: rgb(77, 77, 209); }
+
+/* ── HEART BUTTON ── */
+.card1 .heart,
+.card2 .heart,
+.card3 .heart,
+.card4 .heart {
+    width: 40px;
+    height: 40px;
+    border-radius: 50px;
+    background-color: #f8f9f1;
+    position: absolute;
+    right: 2px;
+    top: 0;
+    margin: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: background-color 0.3s ease;
+}
+
+.ri-heart-line { font-size: 20px; }
+
+.card1 .heart:hover,
+.card2 .heart:hover,
+.card3 .heart:hover,
+.card4 .heart:hover {
+    background-color: red;
+}
+
+.card1 .heart:hover i,
+.card2 .heart:hover i,
+.card3 .heart:hover i,
+.card4 .heart:hover i {
+    color: white;
+}
+
+/* ── CARD NUMBER ── */
+.card1 h4,
+.card2 h4,
+.card3 h4,
+.card4 h4 {
+    margin: 6px 0 0 6px;
+    color: rgb(152, 155, 158);
+    position: relative;
+    z-index: 2;
+}
+
+/* ── ARROW BUTTON ── */
+.button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50px;
+    background-color: rgb(255, 255, 255);
+    position: absolute;
+    bottom: 25px;
+    right: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: transform 0.5s ease, background-color 0.3s ease;
+}
+
+.button:hover {
+    transform: rotate(360deg);
+    background-color: rgb(181, 72, 33);
+    color: white;
+}
+
+.footer-wrapper {
+    margin-top: 50px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+/* white pill row */
+.fotter {
+    width: 100%;
+    background-color: #ffffff;
+    border-radius: 20px;
+    padding: 22px 30px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+/* each section */
+.info {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 14px;
+    flex: 1;
+}
+
+/* circular colored icon bg */
+.info-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.info-text h2 {
+    font-size: 15px;
+    font-weight: 700;
+    color: #1a1a1a;
+    margin-bottom: 4px;
+}
+
+.info-text p {
+    font-size: 12px;
+    color: #999;
+    line-height: 1.4;
+}
+
+/* vertical separator */
+.divider {
+    width: 1px;
+    height: 55px;
+    background-color: #e8e8e8;
+    margin: 0 10px;
+    flex-shrink: 0;
+}
+
+/* copyright row */
+.copyright {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 10px;
+}
+
+.copyright-icon {
+    height: 28px;
+    width: 28px;
+    object-fit: contain;
+    opacity: 0.35;
+}
+
+.copyright p {
+    font-size: 13px;
+    color: #bbb;
+    letter-spacing: 0.3px;
+}
